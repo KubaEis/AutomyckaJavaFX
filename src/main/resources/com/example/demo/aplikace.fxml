@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demo.HelloApplication"
+            prefHeight="400.0" prefWidth="460.0">
+
+    <top>
+        <MenuBar>
+            <Menu text="Aplikace">
+                <MenuItem text="Informace o aplikaci" onAction="#info"/>
+                <MenuItem text="Ukončit aplikaci" onAction="#konec"/>
+            </Menu>
+            <Menu text="Fronta">
+                <MenuItem text="Vyprázdnit frontu" onAction="#vyprazdnit"/>
+                <MenuItem text="Reset" onAction="#reset"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <GridPane hgap="10" vgap="8">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="SPZ:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="spzField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Program:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="programBox" promptText="Vyberte program" onAction="#aktualizujCenu"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <CheckBox fx:id="voskBox" text="Vosk (+50 Kč)" onAction="#aktualizujCenu"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label fx:id="cenaLabel" text="Cena: 0 Kč" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Button text="Zařadit do fronty" onAction="#zarad" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Button text="Obsloužit první auto" onAction="#obsluz" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="První na řadě:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="prvniLabel" text="-" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <Label text="Čekající:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <Label fx:id="cekaLabel" text="0" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+            <Label text="Umytých:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <Label fx:id="umytoLabel" text="0" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+            <Label text="Tržba:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+            <Label fx:id="trzbaLabel" text="0 Kč" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+            <Label text="Poslední umyté:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+            <Label fx:id="posledniLabel" text="-" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+            <Label fx:id="zpravaLabel" GridPane.rowIndex="10" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        </GridPane>
+    </center>
+</BorderPane>
